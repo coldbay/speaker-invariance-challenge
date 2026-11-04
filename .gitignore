@@ -6,3 +6,5 @@ models/**/*.onnx
 models/**/*.safetensors
 .venv*/
 .idea/
+docs/
+AGENTS.md
