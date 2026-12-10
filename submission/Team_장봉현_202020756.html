@@ -22,6 +22,10 @@ main.shell{padding-bottom:64px}.page-intro{display:flex;align-items:center;justi
    still wrap naturally within the container, including on mobile. */
 .flow-sentence,.flow-clause{display:inline-block;max-width:100%;vertical-align:top;white-space:normal}
 details[open]{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.demo-figure{margin:16px 0 12px;max-width:720px}
+.demo-figure video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#101c31}
+.demo-audio{max-width:420px;margin:14px 0}
+.demo-audio audio{display:block;width:100%;margin-top:6px}
 </style></head><body><a class="skip-link" href="#main">본문으로 바로가기</a>
 <header class="topbar"><div class="shell topbar-inner">
   <a class="brand" href="#top" aria-label="회의 화자 인식 챌린지 처음으로"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="brand-label">회의 화자 인식 챌린지</span></a>
@@ -37,12 +41,12 @@ details[open]{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bot
 <div class="condition-card"><div class="condition-label"><span>원본 입력</span><span>ORIGINAL</span></div><div class="audio-layout" aria-hidden="true"><div class="references"><span class="speaker-chip speaker-a">A</span><span class="speaker-chip speaker-b">B</span><span class="speaker-chip speaker-c">C</span><span class="speaker-chip speaker-d">D</span></div><span class="audio-divider"></span><svg class="voice-wave" viewBox="0 0 265 34" preserveAspectRatio="none"><use href="#voice-wave" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div><div class="condition-card"><div class="condition-label"><span>앞에 무음 추가</span><span>+ 0.5 s</span></div><div class="audio-layout" aria-hidden="true"><span class="silence">···</span><div class="references"><span class="speaker-chip speaker-a">A</span><span class="speaker-chip speaker-b">B</span><span class="speaker-chip speaker-c">C</span><span class="speaker-chip speaker-d">D</span></div><span class="audio-divider"></span><svg class="voice-wave" viewBox="0 0 265 34" preserveAspectRatio="none"><use href="#voice-wave" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div><div class="condition-card"><div class="condition-label"><span>등록 음성 순서 변경</span><span>D → C → B → A</span></div><div class="audio-layout" aria-hidden="true"><div class="references"><span class="speaker-chip speaker-d">D</span><span class="speaker-chip speaker-c">C</span><span class="speaker-chip speaker-b">B</span><span class="speaker-chip speaker-a">A</span></div><span class="audio-divider"></span><svg class="voice-wave" viewBox="0 0 265 34" preserveAspectRatio="none"><use href="#voice-wave" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
 <figcaption id="input-caption">입력 구성 예시입니다. A–D는 등록 화자이며,<br>세 입력에서 회의 내용과 각 화자의 목소리는 같습니다.</figcaption></figure></div>
 <div class="metrics-bar"><div class="shell metrics-inner">
-<div class="metric"><span class="metric-value">91.4%<small>→</small>67.1%</span><p class="metric-label">MOSS의 한 조건 정답률 → 모든 조건에서 맞힌 비율<br>Held-out · Main 70발화</p></div>
-<div class="metric"><span class="metric-value">5 / 8</span><p class="metric-label">입력 조건을 바꾸자 MOSS의 화자 예측이 달라진 회의<br>Held-out · 4인 회의 8개</p></div>
+<div class="metric"><span class="metric-value">91.4%<small>→</small>67.1%</span><p class="metric-label">MOSS의 한 조건 정답률 → 모든 조건에서 맞힌 비율<br>AMI Held-out · Main 70발화</p></div>
+<div class="metric"><span class="metric-value">5 / 8</span><p class="metric-label">입력 조건을 바꾸자 MOSS의 화자 예측이 달라진 회의<br>AMI Held-out · 4인 회의 8개</p></div>
 <div class="metric"><span class="metric-value">65% 이하</span><p class="metric-label">모든 비교 방법의 Hard 불변 정답률<br>겹치거나 짧은 발화 175개</p></div>
 </div></div></div>
 <main class="shell" id="main"><div class="page-intro"><p>회의 화자 인식의 정확도와 입력 변화에 대한 안정성을 함께 살펴봅니다.</p><a href="#overview">챌린지 살펴보기 ↓</a></div>
-<aside class="revision-banner" aria-label="챌린지 개편 안내"><strong>평가 구성과 참가 규칙을 개편하고 있습니다.</strong><p><span class="flow-sentence">현재 데이터와 표는 기존 예비 실험을 설명하기 위한 자료입니다.</span> <span class="flow-sentence"><span class="flow-clause">통합 모델의 화자 귀속 오류를 개선하는 목표에 맞춰,</span> <span class="flow-clause">비공개 평가 데이터와 순위 기준,</span> <span class="flow-clause">제출 절차를 수정할 예정입니다.</span></span> <span class="flow-sentence"><span class="flow-clause">아래 각 항목에 검토 중인 방향을 안내하며,</span> <span class="flow-clause">세부 규칙과 운영 일정은 준비가 끝난 뒤 페이지를 수정정합니다.</span></span></p></aside>
+<aside class="revision-banner" aria-label="챌린지 개편 안내"><strong>예비 실험 결과와 평가 개편 방향을 안내합니다.</strong><p><span class="flow-sentence">공개 AMI 데이터로 수행한 예비 실험 결과를 제공합니다.</span> <span class="flow-sentence">공식 평가 데이터와 순위 기준, 참가 제출 절차는 준비 중입니다.</span></p></aside>
 <section id="overview" aria-labelledby="h-overview">
 <div class="sec-no"><span>01</span>Challenge Description</div>
 <h2 id="h-overview">챌린지 소개</h2>
@@ -50,6 +54,21 @@ details[open]{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bot
 <p class="section-lead"><span class="flow-sentence">회의록에서 각 발화를 말한 사람에게 연결하는 작업을 <b>화자 귀속 (Speaker Attribution) </b>이라고 합니다.</span> <span class="flow-sentence">이 챌린지는 입력의 무음 길이나 등록 순서가 바뀌어도,같은 발화를 같은 사람의 말로 판단하는지 평가합니다.</span></p>
 <p><span class="flow-sentence"><span class="flow-clause">이번 실험의 WeSpeaker는 회의에서 각 발화를 잘라 내고,</span> <span class="flow-clause">그 목소리를 등록 음성과 비교합니다.</span></span> <span class="flow-sentence"><span class="flow-clause">대화 앞에 무음을 넣어도 잘라 낸 발화 자체는 같고,</span> <span class="flow-clause">등록 순서가 바뀌어도 비교할 목소리는 같습니다.</span></span> <span class="flow-sentence">이 구현에서는 입력 조건이 바뀌어도 동일한 발화의 예측이 유지됩니다.</span> <span class="flow-sentence"><span class="flow-clause"><b>예측이 유지된다는 것은 화자를 맞혔다는 뜻과는 다릅니다.</b> 실제 화자가 A인 발화를 B로 잘못 판단했다면,</span> <span class="flow-clause">10가지 조건에서 계속 B로 답해도 모두 오답입니다.</span></span></p>
 <p><span class="flow-sentence">반면 이번 MOSS 구성은 등록 음성과 회의 음성을 이어 붙여 한 번에 입력합니다.</span> <span class="flow-sentence">모델은 들은 내용을 글로 옮기는 <b>전사(받아쓰기)</b>와 화자 구분을 함께 수행합니다.</span> <span class="flow-sentence"><span class="flow-clause">무음을 넣으면 발화의 입력상 위치가 바뀌고,</span> <span class="flow-clause">등록 순서를 바꾸면 모델이 먼저 듣는 목소리가 바뀝니다.</span></span> <span class="flow-sentence"><span class="flow-clause">대화 속 실제 화자는 같으므로 화자 판단도 유지되어야 하는지,</span> <span class="flow-clause">이 변화를 실험으로 확인합니다.</span></span></p>
+<h3>실제 음성으로 보는 화자 예측 변화</h3>
+<p><span class="flow-sentence">공개 AMI 회의 IS1006b의 발화 ‘Good’은 등록 화자 D의 말입니다.</span> <span class="flow-sentence">MOSS는 원본 조건에서 D를, 입력 맨 앞에 무음 0.5초를 넣은 조건에서 C를 예측했습니다.</span> <span class="flow-sentence">화자 보정 후에는 두 조건 모두 D였습니다.</span></p>
+<figure class="demo-figure">
+  <video controls playsinline preload="none" poster="../resource/Team_09/ami-speaker-flip.jpg" aria-label="AMI 두 입력 조건의 실제 화자 예측 비교" aria-describedby="demo-caption">
+    <source src="../resource/Team_09/ami-speaker-flip.mp4" type="video/mp4">
+    <a href="../resource/Team_09/ami-speaker-flip.mp4">화자 예측 비교 영상 열기</a>
+  </video>
+  <figcaption id="demo-caption" class="note">영상의 두 장면은 같은 회의 발췌를 재생합니다. 예측은 등록 음성과 전체 대화를 포함한 실제 실험 입력 두 개에서 가져왔습니다.</figcaption>
+</figure>
+<div class="demo-audio"><strong id="demo-audio-label">회의 음성 발췌 · 6초</strong>
+<audio controls preload="none" aria-labelledby="demo-audio-label">
+  <source src="../resource/Team_09/ami-is1006b-excerpt.wav" type="audio/wav">
+  <a href="../resource/Team_09/ami-is1006b-excerpt.wav">회의 음성 발췌 듣기</a>
+</audio></div>
+<p class="note">음성 출처는 <a href="https://groups.inf.ed.ac.uk/ami/corpus/" target="_blank" rel="noopener noreferrer">AMI Meeting Corpus(AMI Consortium)</a>입니다. IS1006b Mix-Headset에서 실험 대화 구간 기준 53~59초를 발췌했습니다. 영상에는 같은 음성을 두 번 넣었습니다. 음성은 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>으로 제공됩니다.</p>
 <div class="definition-grid">
 <div class="definition"><small>REFERENCE</small><h3>등록 음성</h3><p><span class="flow-sentence">누구의 목소리인지 미리 알려 주는 짧은 음성입니다.</span> <span class="flow-sentence">모델은 이를 기준으로 회의 속 화자를 판단합니다.</span></p></div>
 <div class="definition"><small>ATTRIBUTION</small><h3>화자 귀속</h3><p>각 발화를 등록된 사람 중 누구의 말인지 연결하는 작업입니다.</p></div>
@@ -128,13 +147,14 @@ details[open]{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bot
 <div class="sec-no"><span>04</span>Dataset</div>
 <h2 id="h-dataset">평가 데이터 <span class="badge planned">개편 예정</span></h2>
 <p><span class="flow-sentence">아래는 예비 실험에 사용한 AMI 데이터 구성입니다.</span> <span class="flow-sentence"><span class="flow-clause">Starter로 방법과 기준값을 정한 뒤,</span> <span class="flow-clause">다른 화자의 회의에서 잘 작동하는지 확인하려고 Held-out을 따로 구성했습니다.</span></span> <span class="flow-sentence"><span class="flow-clause">방법을 정할 때 보지 않은 자료라는 뜻이며,</span> <span class="flow-clause">음성 파일이 비공개라는 뜻은 아닙니다.</span></span></p>
-<p><span class="flow-sentence"><span class="flow-clause">Held-out은 8개 회의에서 추출한 연속 구간 8개이며,</span> <span class="flow-clause">회의 전체 녹음을 사용한 것은 아닙니다.</span></span> <span class="flow-sentence">회의 음성 합계는 약 488초입니다.</span> <span class="flow-sentence"><span class="flow-clause">이 자료는 이미 공개했으므로 새 비공개 평가셋과 분리하고,</span> <span class="flow-clause">여러 길이의 회의를 다루는 평가는 후속 데이터에서 검토합니다.</span></span></p>
+<p><span class="flow-sentence">Held-out은 8개 회의에서 하나씩 추출한 연속 구간 8개입니다.</span> <span class="flow-sentence">각 구간의 대화 길이는 45.2~76.6초이며 합계는 약 488초입니다.</span> <span class="flow-sentence"><span class="flow-clause">이 자료는 이미 공개했으므로 새 비공개 평가셋과 분리하고,</span> <span class="flow-clause">여러 길이의 회의를 다루는 평가는 후속 데이터에서 검토합니다.</span></span></p>
+<p class="note"><span class="flow-sentence">대화 길이는 등록 음성과 앞 무음을 제외한 길이입니다.</span> <span class="flow-sentence">10가지 입력 조건에서 반복 사용한 대화는 한 번만 셉니다.</span></p>
 <div class="revision-panel" role="note" aria-label="평가 데이터 수정 방향"><h3>수정 방향</h3><ul>
 <li><span class="flow-sentence"><b>공개 개발셋과 비공개 평가셋 분리:</b> 개발셋은 참가자가 모델을 조정하고 실패 사례를 확인하는 데 사용합니다.</span> <span class="flow-sentence"><span class="flow-clause">같은 평가 음성을 보며 반복 조정하는 영향을 줄이기 위해,</span> <span class="flow-clause">새 평가셋의 음성·등록 음성·정답은 운영자가 보관하는 방식을 준비합니다.</span></span></li>
 <li><span class="flow-sentence"><span class="flow-clause"><b>Hard 조건 중심으로 확장:</b> 짧은 발화,</span> <span class="flow-clause">겹침 발화,</span> <span class="flow-clause">빠른 화자 전환을 우선 확보하고,</span> <span class="flow-clause">원거리 녹음과 생활 소음 등 다양한 상황을 추가로 검토합니다.</span></span></li>
-<li><span class="flow-sentence"><b>길이별 평가:</b> 회의 입력의 길이와 개별 발화의 길이를 따로 구분할 예정입니다.</span> <span class="flow-sentence"><span class="flow-clause">긴 회의 안에도 짧은 맞장구가 있으므로,</span> <span class="flow-clause">두 길이를 나누어야 문맥 길이와 발화 정보 부족의 영향을 구별해 살펴볼 수 있습니다.</span></span> <span class="flow-sentence">길이 구간과 표본 수는 데이터 확보 후 정합니다.</span></li>
+<li><span class="flow-sentence"><b>길이별 평가:</b> 앞으로 여러 길이의 대화를 비교해 긴 문맥의 영향과 짧은 발화의 어려움을 살펴봅니다.</span> <span class="flow-sentence">추가 길이 구간과 표본 수는 자료를 확보한 뒤 정합니다.</span></li>
 <li><span class="flow-sentence"><b>평가 분리 기준:</b> 같은 화자나 회의가 두 세트에 들어가면 그 특성에 맞춘 조정이 평가에 유리할 수 있으므로 중복을 확인할 예정입니다.</span> <span class="flow-sentence"><span class="flow-clause">등록 음성도 채점할 발화 밖에서 골라,</span> <span class="flow-clause">같은 음성을 그대로 대조해서 맞히는 영향을 줄입니다.</span></span></li>
-</ul><p class="note"><span class="flow-sentence"><span class="flow-clause">데이터 출처,</span> <span class="flow-clause">구성 비율,</span> <span class="flow-clause">발화 구간 제공 방식은 검토 중입니다.</span></span> <span class="flow-sentence">현재 공개된 음성을 새 비공개 평가 음성으로 취급하지 않습니다.</span></p></div>
+</ul><p class="note"><span class="flow-sentence">새 평가 자료의 구성 비율과 발화 구간 제공 방식은 검토 중입니다.</span> <span class="flow-sentence">현재 공개된 음성을 새 비공개 평가 음성으로 취급하지 않습니다.</span></p></div>
 <h3>기존 예비 실험 데이터</h3>
 <div class="table-wrap" tabindex="0" role="region" aria-label="기존 예비 실험의 세트별 회의와 평가 발화 수 — 좁은 화면에서는 가로로 이동할 수 있습니다"><table class="table"><caption>기존 예비 실험의 세트별 회의와 평가 발화 수</caption>
     <thead><tr><th scope="col">세트</th><th scope="col">회의</th><th scope="col" class="n">화자</th><th scope="col" class="n">Main</th><th scope="col" class="n">Hard</th><th scope="col">용도</th></tr></thead>
@@ -162,14 +182,14 @@ details[open]{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bot
 <section id="leaderboard" aria-labelledby="h-leaderboard">
 <div class="sec-no"><span>05</span>Leaderboard</div>
 <h2 id="h-leaderboard">리더보드 <span class="badge planned">기준 검토 중</span></h2>
-<p><span class="flow-sentence">아래 표는 기존 예비 실험 결과입니다.</span> <span class="flow-sentence"><span class="flow-clause">당시 기준인 <b>Main 불변 정답률</b> 순서로 표시하며,</span> <span class="flow-clause">개편 후 순위로 해석하지 않습니다.</span></span> <span class="flow-sentence">새 평가 데이터와 규칙이 준비되면 다시 평가해 갱신할 예정입니다.</span></p>
+<p><span class="flow-sentence">AMI 예비 실험의 결과를 기존 Main 불변 정답률 순서로 표시합니다.</span> <span class="flow-sentence">공식 순위와 참가 자격 기준은 준비 중입니다.</span></p>
 <div class="revision-panel" role="note" aria-label="리더보드 수정 방향"><h3>수정 방향</h3><ul>
 <li><span class="flow-sentence"><span class="flow-clause"><b>중심 지표 변경:</b> Main에서는 일부 방법의 점수가 높아도,</span> <span class="flow-clause">Hard에서는 모든 방법이 65% 이하였습니다.</span></span> <span class="flow-sentence">개선이 필요한 조건에서 방법의 효과를 비교하기 위해 Hard 불변 정답률을 주 순위 기준으로 사용할 예정입니다.</span></li>
 <li><span class="flow-sentence"><b>통합 모델 개선에 초점:</b> 입력 변화에 취약한 통합 모델의 화자 귀속을 개선하는 것이 본래 목표입니다.</span> <span class="flow-sentence"><span class="flow-clause">전용 모델로 귀속 전체를 대체하는 방법과,</span> <span class="flow-clause">통합 모델의 예측을 활용해 보정하는 방법을 구분하는 참가 기준을 준비할 예정입니다.</span></span> <span class="flow-sentence">외부 임베딩 보정의 허용 범위도 함께 검토합니다.</span></li>
-<li><span class="flow-sentence"><b>전사 성능 함께 확인:</b> 화자 귀속을 개선하면서 받아쓰기 성능이 떨어지지는 않는지 확인하기 위해 ASR 오류율을 추가할 예정입니다.</span> <span class="flow-sentence">개선 전 통합 모델과의 차이도 함께 보고합니다.</span> <span class="flow-sentence"><span class="flow-clause">ASR 품질 조건,</span> <span class="flow-clause">동점 처리,</span> <span class="flow-clause">세부 집계 방식은 아직 확정하지 않았습니다.</span></span></li>
+<li><span class="flow-sentence"><b>전사 성능 함께 확인:</b> 공식 평가에서는 자동 음성 인식(ASR)의 단어 오류율을 함께 측정해, 화자 보정 전후의 전사 품질을 확인할 예정입니다.</span> <span class="flow-sentence">개선 전 통합 모델과의 차이도 함께 보고합니다.</span> <span class="flow-sentence"><span class="flow-clause">ASR 품질 조건,</span> <span class="flow-clause">동점 처리,</span> <span class="flow-clause">세부 집계 방식은 아직 확정하지 않았습니다.</span></span></li>
 <li><b>화자 전용 모델은 참고 비교군:</b> WeSpeaker 단독 등은 통합 모델과의 성능 차이를 확인하는 비교 기준으로 유지하는 방향을 검토하고 있습니다.</li>
-</ul><p class="note"><span class="flow-sentence">현재 표에는 ASR 측정값이 없습니다.</span> <span class="flow-sentence"><span class="flow-clause">개편 시 평가 버전을 구분하고,</span> <span class="flow-clause">같은 새 평가 조건으로 측정한 결과를 함께 게시할 예정입니다.</span></span></p></div>
-<h3>Held-out <span class="badge">예비 실험</span></h3>
+</ul><p class="note">공식 평가를 시작하면 데이터와 채점 규칙의 버전을 함께 표시할 예정입니다.</p></div>
+<h3>AMI Held-out <span class="badge">기존 예비 실험</span></h3>
 <p class="note">기존 데이터 · 4인 회의 8개 · Main 70발화 · Hard 175발화</p><div class="table-wrap" tabindex="0" role="region" aria-label="Held-out 예비 실험 결과, 기존 Main 불변 정답률 기준 표시 — 좁은 화면에서는 가로로 이동할 수 있습니다"><table class="table"><caption>Held-out 예비 실험 결과, 기존 Main 불변 정답률 기준 표시</caption>
     <thead><tr><th scope="col" class="n">기존 순서</th><th scope="col">방법</th><th scope="col" class="n">Main 불변 ↑ (70)</th><th scope="col" class="n">Main 평균 / 최저</th><th scope="col" class="n">변경 수 ↓</th><th scope="col" class="n">발화 쌍 ↑ (6)</th><th scope="col" class="n">Hard 불변 ↑ (175)</th><th scope="col" class="n">Hard 평균</th><th scope="col" class="n">변경 수 ↓</th></tr></thead>
     <tbody>
@@ -200,7 +220,7 @@ details[open]{padding-bottom:24px;border-bottom:1px solid var(--line);margin-bot
 <div><article class="card"><h3>MOSS-Transcribe-Diarize 0.9B</h3><p><span class="flow-sentence"><span class="flow-clause">전사,</span> <span class="flow-clause">발화 시각,</span> <span class="flow-clause">임시 화자 ID를 함께 출력합니다.</span></span> <span class="flow-sentence"><span class="flow-clause">A의 등록 음성이 놓인 시간에 ‘화자 1’이 출력되면,</span> <span class="flow-clause">대화 속 ‘화자 1’도 A로 연결합니다.</span></span> <span class="flow-sentence">등록 구간에서 화자를 놓치거나 합치면 대화 구간의 연결도 잘못될 수 있습니다.</span></p></article></div>
 <div><article class="card"><h3>WeSpeaker ResNet34-LM</h3><p><span class="flow-sentence"><span class="flow-clause">각 발화와 등록 음성의 임베딩을 비교해,</span> <span class="flow-clause">코사인 유사도가 가장 높은 화자를 고릅니다.</span></span> <span class="flow-sentence">이번 구현은 같은 발화와 등록 음성을 비교하므로 조건별 예측이 유지됩니다.</span> <span class="flow-sentence"><span class="flow-clause">짧거나 겹친 발화에서 목소리를 잘못 비교하면,</span> <span class="flow-clause">같은 오답도 반복할 수 있습니다.</span></span></p></article></div>
 <div><article class="card"><h3>제안: 임베딩 재연결·확인</h3><p><span class="flow-sentence"><span class="flow-clause">MOSS가 같은 임시 ID로 묶은 대화 구간의 임베딩을 모아,</span> <span class="flow-clause">가장 비슷한 등록 화자와 다시 연결합니다.</span></span> <span class="flow-sentence"><span class="flow-clause">이어 개별 발화의 유사도를 확인하고,</span> <span class="flow-clause">다른 화자의 점수가 현재 화자보다 0.10을 초과해 높을 때만 수정합니다.</span></span> <span class="flow-sentence">MOSS의 화자 예측이 없으면 임베딩으로 보완합니다.</span> <span class="flow-sentence">전사와 발화 시각은 바꾸지 않습니다.</span></p></article></div>
-</div><p><span class="flow-sentence"><span class="flow-clause">등록 구간의 ID 연결이 불완전할 때,</span> <span class="flow-clause">대화에서 실제로 들리는 목소리를 비교해 그 연결을 다시 확인하는 접근입니다.</span></span> <span class="flow-sentence">다만 재연결과 발화별 보정이 각각 얼마나 기여했는지는 단계를 나눈 대조 실험으로 확인해야 합니다.</span></p>
+</div><p><span class="flow-sentence"><span class="flow-clause">등록 구간의 ID 연결이 불완전할 때,</span> <span class="flow-clause">대화에서 실제로 들리는 목소리를 비교해 그 연결을 다시 확인하는 접근입니다.</span></span></p>
 <p class="note mt-3"><span class="flow-sentence"><span class="flow-clause">비교 조건을 유지하고 실행을 재현할 수 있도록 모델 버전(revision),</span> <span class="flow-clause">패키지 버전,</span> <span class="flow-clause">디코딩 설정(BF16,</span> <span class="flow-clause">greedy),</span> <span class="flow-clause">입력·코드의 해시를 기록했습니다.</span></span> <span class="flow-sentence"><span class="flow-clause">유사도 차이 0.10은 확률 10%를 뜻하지 않으며,</span> <span class="flow-clause">Held-out 채점 전에 정한 수정 기준입니다.</span></span></p>
 </section>
 <section id="findings" aria-labelledby="h-findings">

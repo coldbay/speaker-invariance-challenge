@@ -1,8 +1,7 @@
 # Invariant Speaker Attribution Challenge
 
-> **현재 상태 (2026-11-04):** 공개된 데이터와 아래 점수는 예비 실험 결과입니다.
-> Hard 불변 정답률 중심의 순위, 통합 모델 개선 중심 참가 기준, ASR 지표 추가와 비공개 음성 평가·모델 패키지 제출을 검토 중입니다.
-> 세부 규칙과 새 평가 환경은 아직 확정·구현되지 않았습니다.
+> **현재 상태 (2026-12-10)** — 공개 AMI 데이터로 수행한 예비 실험 결과를 제공합니다.
+> 공식 평가 데이터, Hard 불변 정답률 중심의 순위 세부 기준, ASR 통과 기준과 모델 패키지 제출 절차는 검토 중입니다.
 
 - Codex 작업 안내: [AGENTS.md](AGENTS.md)
 - 결정 사항·남은 작업: [docs/CODEX_HANDOFF.md](docs/CODEX_HANDOFF.md)
@@ -11,7 +10,7 @@
 회의 음성의 화자 귀속을 **한 번 맞히는가**가 아니라 **흔들림 없이 맞히는가**로 평가하는 벤치마크입니다.
 통합 전사·화자분리 모델(MOSS-Transcribe-Diarize)은 한 입력에서 91.4%를 맞히지만, 대화 내용은 그대로 둔 10가지 변형(앞 무음 0–4초, 등록 순서 역순) 모두에서 맞힌 발화는 67.1%입니다.
 
-- 챌린지 페이지: `submission/Team_장봉현_202020756.html`
+- 챌린지 페이지: `submission/Team_장봉현_202020756.html` · 페이지의 공개 AMI 데모 자료: `resource/Team_09/`
 - 데이터 출처: AMI Meeting Corpus (CC BY 4.0, `data/ami/prepared/LICENCE_AMI.txt`, `ATTRIBUTION.md`)
 
 ## 구성
